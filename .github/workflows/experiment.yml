@@ -83,7 +83,7 @@ jobs:
           cp output/EXPERIMENT.md .
           cp output/popular.json .
           git add popular.json api.py test_api.py
-          printf '\n## Further analysis\n\n[Recommendations without a reading history](EXPERIMENT.md) � [Reproduce the experiment](experiment.py)\n' >> README.md
+          printf '\n## Further analysis\n\n[Recommendations without a reading history](EXPERIMENT.md) · [Reproduce the experiment](experiment.py)\n' >> README.md
           git add README.md EXPERIMENT.md experiment.py experiment-requirements.txt
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish Recommendations without a reading history'
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish Recommendations without a reading history' -m 'Automated experiment run by GitHub Actions for Anuj’s portfolio. Code prepared with OpenAI Codex.' -m 'Co-authored-by: Anuj <170734537+ANUJgill240@users.noreply.github.com>'
           git push origin HEAD:main
