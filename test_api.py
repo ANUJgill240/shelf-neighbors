@@ -33,3 +33,9 @@ class ServiceTests(unittest.TestCase):
         with lock:
             flags.append(False)
         self.assertTrue(self.client.get("/metrics").json()["alert"])
+
+    def test_model_output(self):
+        data = self.client.post("/predict", json=sample).json()
+        ids = {book["id"] for book in data["books"]}
+        self.assertEqual(len(ids), 10)
+        self.assertTrue(ids.isdisjoint(sample["book_ids"]))
