@@ -57,3 +57,10 @@ assert all(np.isfinite(float(v)) for v in metrics.values())
 payload = dict(metrics=metrics, options=options)
 (out / 'results.js').write_text('const results = ' + json.dumps(payload, allow_nan=False, default=float) + ';', encoding='utf8')
 print(metrics)
+
+# Serving artifact
+import joblib
+bundle = (sim.astype(np.float32), {i: titles[i] for i in range(1,501)})
+example = dict(book_ids=[1,7,12])
+joblib.dump(bundle, "model.joblib", compress=3)
+Path("sample.json").write_text(json.dumps(example, indent=2), encoding="utf8")
