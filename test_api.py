@@ -39,3 +39,9 @@ class ServiceTests(unittest.TestCase):
         ids = {book["id"] for book in data["books"]}
         self.assertEqual(len(ids), 10)
         self.assertTrue(ids.isdisjoint(sample["book_ids"]))
+
+    def test_new_reader(self):
+        reply = self.client.post("/predict", json={"book_ids": []})
+        self.assertEqual(reply.status_code, 200)
+        self.assertEqual(reply.json()["strategy"], "popularity")
+        self.assertEqual(len({b["id"] for b in reply.json()["books"]}), 10)

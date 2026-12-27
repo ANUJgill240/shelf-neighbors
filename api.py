@@ -27,12 +27,17 @@ def outside(row, bounds):
 class Input(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False, strict=True,
                               json_schema_extra={"examples": [sample]})
-    book_ids: list[int] = Field(min_length=1, max_length=30)
+    book_ids: list[int] = Field(min_length=0, max_length=30)
 
 
 def infer(item):
     sim, titles = bundle
     ids = sorted(set(item.book_ids))
+    if not ids:
+        popular = json.loads((ROOT / "popular.json").read_text())
+        return {"strategy": "popularity", "books": [
+            {"id": i, "title": titles[i], "similarity": None} for i in popular
+        ]}, False
     if min(ids) < 1 or max(ids) > 500:
         raise HTTPException(422, "Book IDs must be between 1 and 500")
     idx = np.array(ids)-1

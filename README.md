@@ -59,3 +59,7 @@ GitHub Actions validates the saved evaluation results, API responses, rejection 
 [Goodbooks-10k](https://github.com/zygmuntz/goodbooks-10k) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 Anuj · Developed with assistance from OpenAI Codex.
+
+## Further analysis
+
+[Recommendations without a reading history](EXPERIMENT.md) · [Reproduce the experiment](experiment.py)
